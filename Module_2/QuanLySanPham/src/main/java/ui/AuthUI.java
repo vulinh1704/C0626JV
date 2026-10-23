@@ -12,11 +12,8 @@ public class AuthUI {
     public static void showMainMenu() {
         int choice;
         do {
-            System.out.println("====== NING STORE =======");
-            System.out.println("1. Register");
-            System.out.println("2. Login");
-            System.out.println("0. Exit");
-            System.out.println("Enter your choice: ");
+            ConsoleUI.menu("NING STORE · ĐĂNG NHẬP", "1. Đăng ký", "2. Đăng nhập", "0. Thoát");
+            ConsoleUI.prompt("Chọn chức năng: ");
             choice = InputHelper.inputInt();
             switch (choice) {
                 case 1:
@@ -26,42 +23,42 @@ public class AuthUI {
                     loginUI();
                     break;
                 case 0:
-                    System.out.println("Goodbye!");
+                    ConsoleUI.info("Tạm biệt!");
                     break;
                 default:
-                    System.out.println("Invalid choice");
+                    ConsoleUI.error("Lựa chọn không hợp lệ.");
             }
         } while (choice != 0);
     }
 
     public static void registerUI() {
-        System.out.println("=========== Register Form ==========");
+        ConsoleUI.title("ĐĂNG KÝ TÀI KHOẢN");
         Long id = System.currentTimeMillis() / 1000L;
-        System.out.println("Enter username: ");
+        ConsoleUI.prompt("Tên đăng nhập: ");
         String username = UserValidator.inputUsername();
-        System.out.println("Enter password: ");
+        ConsoleUI.prompt("Mật khẩu: ");
         String password = UserValidator.inputPassword();
         User newUser = new User(id, username, password);
         try {
             userService.register(newUser);
-            System.out.println("Register successfully!");
+            ConsoleUI.success("Đăng ký thành công.");
         } catch (UserIsExist e) {
-            System.out.println("User is exist!");
+            ConsoleUI.error("Tên đăng nhập đã tồn tại.");
         }
     }
 
     public static void loginUI() {
-        System.out.println("=========== Login Form ==========");
-        System.out.println("Enter username: ");
+        ConsoleUI.title("ĐĂNG NHẬP");
+        ConsoleUI.prompt("Tên đăng nhập: ");
         String username = UserValidator.inputUsername();
-        System.out.println("Enter password: ");
+        ConsoleUI.prompt("Mật khẩu: ");
         String password = UserValidator.inputPassword();
         boolean isUser = userService.login(username, password);
         if (isUser) {
-            System.out.println("Login successfully!");
+            ConsoleUI.success("Đăng nhập thành công.");
             MainUI.showMainMenu();
         } else {
-            System.out.println("Wrong username or password");
+            ConsoleUI.error("Tên đăng nhập hoặc mật khẩu không đúng.");
         }
     }
 }

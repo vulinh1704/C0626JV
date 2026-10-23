@@ -1,6 +1,7 @@
 package validator;
 
 import lib.InputHelper;
+import ui.ConsoleUI;
 
 import java.util.regex.Pattern;
 
@@ -12,7 +13,7 @@ public class ProductValidator {
             boolean isMatch = Pattern.matches(nameRegex, name);
             if (isMatch) return name;
             else {
-                System.out.println("Product name invalid");
+                ConsoleUI.error("Tên sản phẩm không hợp lệ.");
             }
         }
     }

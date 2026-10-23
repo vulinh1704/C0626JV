@@ -47,5 +47,4 @@ public class CategoryRepository implements IRepository<Category> {
         }
         return list;
     }
-
 }

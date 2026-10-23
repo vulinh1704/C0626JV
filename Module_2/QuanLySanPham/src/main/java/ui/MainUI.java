@@ -6,12 +6,8 @@ public class MainUI {
     public static void showMainMenu() {
         int choice;
         do {
-            System.out.println("====== NING STORE =======");
-            System.out.println("1. Manager Category");
-            System.out.println("2. Manager Product");
-            System.out.println("3. Manager User"); // thêm, sửa, xóa, chặn
-            System.out.println("0. Logout");
-            System.out.println("Enter your choice: ");
+            ConsoleUI.menu("NING STORE · TRANG CHỦ", "1. Quản lý danh mục", "2. Quản lý sản phẩm", "3. Quản lý người dùng", "0. Đăng xuất");
+            ConsoleUI.prompt("Chọn chức năng: ");
             choice = InputHelper.inputInt();
             switch (choice) {
                 case 1:
@@ -20,10 +16,14 @@ public class MainUI {
                 case 2:
                     ProductUI.showMainMenu();
                     break;
+                case 3:
+                    ConsoleUI.error("Chức năng quản lý người dùng chưa được triển khai.");
+                    break;
                 case 0:
-                    System.out.println("Goodbye!");
+                    ConsoleUI.info("Đã đăng xuất.");
+                    break;
                 default:
-                    System.out.println("Invalid choice");
+                    ConsoleUI.error("Lựa chọn không hợp lệ.");
             }
         } while (choice != 0);
     }

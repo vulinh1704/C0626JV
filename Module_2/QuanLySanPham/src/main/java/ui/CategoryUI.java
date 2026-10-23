@@ -5,91 +5,77 @@ import lib.InputHelper;
 import lib.errors.DataNotFoundException;
 import service.CategoryService;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class CategoryUI {
-    private final static CategoryService categoryService = CategoryService.getObject();
+    private static final CategoryService categoryService = CategoryService.getObject();
 
     public static void showMainMenu() {
         int choice;
         do {
-            System.out.println("====== Category Manager Menu =======");
-            System.out.println("1. Add");
-            System.out.println("2. Edit");
-            System.out.println("3. Delete");
-            System.out.println("4. Get All");
-            System.out.println("0. Exit");
-            System.out.println("Enter your choice: ");
+            ConsoleUI.menu("QUẢN LÝ DANH MỤC", "1. Thêm danh mục", "2. Sửa danh mục", "3. Xóa danh mục", "4. Xem danh sách", "0. Quay lại");
+            ConsoleUI.prompt("Chọn chức năng: ");
             choice = InputHelper.inputInt();
             switch (choice) {
-                case 1:
-                    addUI();
-                    break;
-                case 2:
-                    editUI();
-                    break;
-                case 3:
-                    deleteUI();
-                    break;
-                case 4:
-                    getAllUI();
-                    break;
-                default:
-                    System.out.println("Invalid choice");
+                case 1 -> addUI();
+                case 2 -> editUI();
+                case 3 -> deleteUI();
+                case 4 -> getAllUI();
+                case 0 -> { }
+                default -> ConsoleUI.error("Lựa chọn không hợp lệ.");
             }
         } while (choice != 0);
     }
 
-
     public static void addUI() {
-        System.out.println("====== Add Menu ======");
-        long id = System.currentTimeMillis() / 1000L; // số giây
-        System.out.println("Enter Category name: ");
+        ConsoleUI.title("THÊM DANH MỤC");
+        long id = System.currentTimeMillis() / 1000L;
+        ConsoleUI.prompt("Tên danh mục: ");
         String name = InputHelper.inputString();
-        Category newCategory = new Category(id, name);
-        categoryService.add(newCategory);
+        categoryService.add(new Category(id, name));
+        ConsoleUI.success("Đã thêm danh mục.");
     }
 
     public static void editUI() {
-        System.out.println("====== Edit Menu ======");
-        System.out.println("Enter Category update id: ");
+        ConsoleUI.title("SỬA DANH MỤC");
+        ConsoleUI.prompt("Nhập ID danh mục: ");
         long id = InputHelper.inputLong();
         try {
-            Category categoryFound = categoryService.findById(id);
-            System.out.println("Enter Category name(old name: " + categoryFound.getCategoryName() + ")"); // Enter Category name(Old name:Cake)
-            String name = InputHelper.inputString();
-            categoryFound.setCategoryName(name);
-            categoryService.update(id, categoryFound);
-            System.out.println("Category updated!");
+            Category category = categoryService.findById(id);
+            ConsoleUI.prompt("Tên mới (hiện tại: " + category.getCategoryName() + "): ");
+            category.setCategoryName(InputHelper.inputString());
+            categoryService.update(id, category);
+            ConsoleUI.success("Đã cập nhật danh mục.");
         } catch (DataNotFoundException e) {
-            System.out.println("Category not found");
+            ConsoleUI.error("Không tìm thấy danh mục.");
         }
     }
 
     public static void deleteUI() {
-        System.out.println("===== Delete menu ======");
-        System.out.println("Enter Category delete id: ");
+        ConsoleUI.title("XÓA DANH MỤC");
+        ConsoleUI.prompt("Nhập ID danh mục: ");
         long id = InputHelper.inputLong();
         try {
             Category category = categoryService.findById(id);
-            System.out.println("Do you want to delete " + category.getCategoryName() + "? (y/n)");
-            String answer = InputHelper.inputString();
-            if (answer.equalsIgnoreCase("y")) {
+            ConsoleUI.prompt("Xóa danh mục '" + category.getCategoryName() + "'? (y/n): ");
+            if (InputHelper.inputString().trim().equalsIgnoreCase("y")) {
                 categoryService.delete(id);
-                System.out.println("Category deleted!");
+                ConsoleUI.success("Đã xóa danh mục.");
+            } else {
+                ConsoleUI.info("Đã hủy thao tác.");
             }
         } catch (DataNotFoundException e) {
-            System.out.println("Category not found!");
+            ConsoleUI.error("Không tìm thấy danh mục.");
         }
     }
 
     public static void getAllUI() {
-        System.out.println("List Category");
-        List<Category> list = categoryService.getAll();
-        int count = 1;
-        for (Category item : list) {
-            System.out.println(count + ". Id: " + item.getCategoryId() + ", Name: " + item.getCategoryName());
-            count++;
+        ConsoleUI.title("DANH SÁCH DANH MỤC");
+        List<String[]> rows = new ArrayList<>();
+        for (Category category : categoryService.getAll()) {
+            rows.add(new String[]{String.valueOf(category.getCategoryId()), category.getCategoryName()});
         }
+        ConsoleUI.table(new String[]{"ID", "Tên danh mục"}, rows);
     }
 }

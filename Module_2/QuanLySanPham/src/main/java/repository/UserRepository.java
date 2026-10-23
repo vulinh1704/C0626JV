@@ -59,4 +59,3 @@ public class UserRepository implements IRepository<User> {
         repository.write(list);
     }
 }
-

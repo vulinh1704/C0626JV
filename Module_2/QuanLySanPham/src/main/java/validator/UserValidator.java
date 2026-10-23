@@ -1,6 +1,7 @@
 package validator;
 
 import lib.InputHelper;
+import ui.ConsoleUI;
 
 import java.util.regex.Pattern;
 
@@ -12,7 +13,7 @@ public class UserValidator {
             if (Pattern.matches(usernameRegex, username)) {
                 return username;
             }
-            System.out.println("Username invalid. Use 5-20 characters, only letters, numbers and underscore.");
+            ConsoleUI.error("Tên đăng nhập cần 5-20 ký tự, chỉ gồm chữ, số và dấu gạch dưới.");
         }
     }
 
@@ -23,7 +24,7 @@ public class UserValidator {
             if (Pattern.matches(passwordRegex, password)) {
                 return password;
             }
-            System.out.println("Password invalid. Use 6-20 characters, include at least 1 letter and 1 number.");
+            ConsoleUI.error("Mật khẩu cần 6-20 ký tự, gồm ít nhất một chữ và một số.");
         }
     }
 }

@@ -8,6 +8,7 @@ import service.CategoryService;
 import service.ProductService;
 import validator.ProductValidator;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class ProductUI {
@@ -17,131 +18,123 @@ public class ProductUI {
     public static void showMainMenu() {
         int choice;
         do {
-            System.out.println("====== Product Manager Menu =======");
-            System.out.println("1. Add");
-            System.out.println("2. Edit");
-            System.out.println("3. Delete");
-            System.out.println("4. Get All");
-            System.out.println("5. Search by name");
-            System.out.println("Enter your choice: ");
+            ConsoleUI.menu("QUẢN LÝ SẢN PHẨM", "1. Thêm sản phẩm", "2. Sửa sản phẩm", "3. Xóa sản phẩm", "4. Xem danh sách", "5. Tìm theo tên", "0. Quay lại");
+            ConsoleUI.prompt("Chọn chức năng: ");
             choice = InputHelper.inputInt();
             switch (choice) {
-                case 1:
-                    addUI();
-                    break;
-                case 2:
-                    editUI();
-                    break;
-                case 3:
-                    deleteUI();
-                    break;
-                case 4:
-                    getAllUI();
-                    break;
-                case 5:
-                    searchByNameUI();
-                    break;
-                case 0:
-                    System.out.println("Goodbye!");
-                default:
-                    System.out.println("Invalid choice");
+                case 1 -> addUI();
+                case 2 -> editUI();
+                case 3 -> deleteUI();
+                case 4 -> getAllUI();
+                case 5 -> searchByNameUI();
+                case 0 -> { }
+                default -> ConsoleUI.error("Lựa chọn không hợp lệ.");
             }
         } while (choice != 0);
     }
 
     public static void searchByNameUI() {
-        System.out.println("===== Search Products ======");
-        System.out.println("Enter keyword: ");
+        ConsoleUI.title("TÌM SẢN PHẨM");
+        ConsoleUI.prompt("Nhập từ khóa: ");
         String keyword = InputHelper.inputString();
-        List<Product> list = productService.findAllByContains(keyword);
-        int count = 1;
-        for (Product item : list) {
-            System.out.println(count + ". Id: " + item.getId() + ", Name: " + item.getName() + ", Price: " + item.getPrice());
-            count++;
-        }
+        showProducts(productService.findAllByContains(keyword));
     }
 
     public static void addUI() {
-        System.out.println("====== Add Menu ======");
-        long id = System.currentTimeMillis() / 1000L; // số giây
-        System.out.println("Enter product name: ");
+        ConsoleUI.title("THÊM SẢN PHẨM");
+        long id = System.currentTimeMillis() / 1000L;
+        ConsoleUI.prompt("Tên sản phẩm: ");
         String name = ProductValidator.inputName();
-        System.out.println("Enter product price: ");
+        ConsoleUI.prompt("Giá sản phẩm: ");
         double price = InputHelper.inputDouble();
         long categoryId = inputCategoryId();
-        Product newProduct = new Product(id, name, price, categoryId);
-        productService.add(newProduct);
-        System.out.println("Product added");
+        if (categoryId < 0) return;
+        productService.add(new Product(id, name, price, categoryId));
+        ConsoleUI.success("Đã thêm sản phẩm.");
     }
 
     private static long inputCategoryId() {
-        System.out.println("==== List Category ====");
+        ConsoleUI.title("CHỌN DANH MỤC");
         List<Category> categories = categoryService.getAll();
-        int count = 1;
-        for (Category item : categories) {
-            System.out.println(count + ". Id: " + item.getCategoryId() + ", Name: " + item.getCategoryName());
-            count++;
+        List<String[]> rows = new ArrayList<>();
+        for (Category category : categories) {
+            rows.add(new String[]{String.valueOf(category.getCategoryId()), category.getCategoryName()});
         }
-        System.out.println("Enter category id: ");
+        ConsoleUI.table(new String[]{"ID", "Tên danh mục"}, rows);
+        if (categories.isEmpty()) {
+            ConsoleUI.error("Chưa có danh mục. Hãy tạo danh mục trước.");
+            return -1;
+        }
+        ConsoleUI.prompt("Nhập ID danh mục: ");
         while (true) {
             long categoryId = InputHelper.inputLong();
-            for (Category item : categories) {
-                if (item.getCategoryId() == categoryId) {
-                    return categoryId;
-                }
+            for (Category category : categories) {
+                if (category.getCategoryId() == categoryId) return categoryId;
             }
-            System.out.println("Invalid category id, please try again");
+            ConsoleUI.error("ID danh mục không hợp lệ, vui lòng nhập lại.");
+            ConsoleUI.prompt("Nhập ID danh mục: ");
         }
     }
 
     public static void editUI() {
-        System.out.println("====== Edit Menu ======");
-        System.out.println("Enter product update id: ");
+        ConsoleUI.title("SỬA SẢN PHẨM");
+        ConsoleUI.prompt("Nhập ID sản phẩm: ");
         long id = InputHelper.inputLong();
         try {
-            Product productFound = productService.findById(id);
-            System.out.println("Enter product name(old name: " + productFound.getName() + ")"); // Enter product name(Old name:Cake)
+            Product product = productService.findById(id);
+            ConsoleUI.prompt("Tên mới (hiện tại: " + product.getName() + "): ");
             String name = InputHelper.inputString();
-            System.out.println("Enter product price(old price: " + productFound.getPrice() + ")");
+            ConsoleUI.prompt("Giá mới (hiện tại: " + product.getPrice() + "): ");
             double price = InputHelper.inputDouble();
-            Category categoryFound = categoryService.findById(productFound.getCategoryId());
-            System.out.println("Old category name: " + categoryFound.getCategoryName());
+            Category category = categoryService.findById(product.getCategoryId());
+            ConsoleUI.info("Danh mục hiện tại: " + category.getCategoryName());
             long categoryId = inputCategoryId();
-            productFound.setName(name);
-            productFound.setPrice(price);
-            productFound.setCategoryId(categoryId);
-            productService.update(id, productFound);
-            System.out.println("Product updated!");
+            if (categoryId < 0) return;
+            product.setName(name);
+            product.setPrice(price);
+            product.setCategoryId(categoryId);
+            productService.update(id, product);
+            ConsoleUI.success("Đã cập nhật sản phẩm.");
         } catch (DataNotFoundException e) {
-            System.out.println("Product not found");
+            ConsoleUI.error("Không tìm thấy sản phẩm hoặc danh mục.");
         }
     }
 
     public static void deleteUI() {
-        System.out.println("===== Delete menu ======");
-        System.out.println("Enter product delete id: ");
+        ConsoleUI.title("XÓA SẢN PHẨM");
+        ConsoleUI.prompt("Nhập ID sản phẩm: ");
         long id = InputHelper.inputLong();
         try {
             Product product = productService.findById(id);
-            System.out.println("Do you want to delete " + product.getName() + "? (y/n)");
-            String answer = InputHelper.inputString();
-            if (answer.equalsIgnoreCase("y")) {
+            ConsoleUI.prompt("Xóa sản phẩm '" + product.getName() + "'? (y/n): ");
+            if (InputHelper.inputString().trim().equalsIgnoreCase("y")) {
                 productService.delete(id);
-                System.out.println("Product deleted!");
+                ConsoleUI.success("Đã xóa sản phẩm.");
+            } else {
+                ConsoleUI.info("Đã hủy thao tác.");
             }
         } catch (DataNotFoundException e) {
-            System.out.println("Product not found!");
+            ConsoleUI.error("Không tìm thấy sản phẩm.");
         }
     }
 
     public static void getAllUI() {
-        System.out.println("List Product");
-        List<Product> list = productService.getAll();
-        int count = 1;
-        for (Product item : list) {
-            Category category = categoryService.findById(item.getCategoryId());
-            System.out.println(count + ". Id: " + item.getId() + ", Name: " + item.getName() + ", Price: " + item.getPrice() + ", Category name: " + category.getCategoryName());
-            count++;
+        ConsoleUI.title("DANH SÁCH SẢN PHẨM");
+        showProducts(productService.getAll());
+    }
+
+    private static void showProducts(List<Product> products) {
+        List<String[]> rows = new ArrayList<>();
+        for (Product product : products) {
+            String categoryName;
+            try {
+                categoryName = categoryService.findById(product.getCategoryId()).getCategoryName();
+            } catch (DataNotFoundException e) {
+                categoryName = "(không tồn tại)";
+            }
+            rows.add(new String[]{String.valueOf(product.getId()), product.getName(),
+                    String.format("%,.2f", product.getPrice()), categoryName});
         }
+        ConsoleUI.table(new String[]{"ID", "Tên sản phẩm", "Giá", "Danh mục"}, rows);
     }
 }

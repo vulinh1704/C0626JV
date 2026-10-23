@@ -1,6 +1,7 @@
 package lib;
 
 import java.util.Scanner;
+import ui.ConsoleUI;
 
 public class InputHelper {
     private static Scanner input = new Scanner(System.in);
@@ -11,7 +12,7 @@ public class InputHelper {
                 int data = Integer.parseInt(input.nextLine());
                 return data;
             } catch (NumberFormatException e) {
-                System.out.println("Invalid input, Please try again.");
+                ConsoleUI.error("Dữ liệu không hợp lệ, vui lòng nhập lại.");
             }
         } while (true);
     }
@@ -22,7 +23,7 @@ public class InputHelper {
                 double data = Double.parseDouble(input.nextLine());
                 return data;
             } catch (NumberFormatException e) {
-                System.out.println("Invalid input, Please try again.");
+                ConsoleUI.error("Dữ liệu không hợp lệ, vui lòng nhập lại.");
             }
         } while (true);
     }
@@ -34,7 +35,7 @@ public class InputHelper {
                 long data = Long.parseLong(input.nextLine());
                 return data;
             } catch (NumberFormatException e) {
-                System.out.println("Invalid input, Please try again.");
+                ConsoleUI.error("Dữ liệu không hợp lệ, vui lòng nhập lại.");
             }
         } while (true);
     }
