@@ -62,3 +62,11 @@ function drawBird() {
     );
 
 }
+
+let name1 = "Ning";
+let name2 = "Hân";
+let name3 = "Ngọc";
+let name4 = "Trường";
+
+let classNames = ["Ning", "Hân", "Ngọc", "Trường"];
+//  index          0       1       2       3

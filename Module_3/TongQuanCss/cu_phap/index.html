@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* Lớp giả */
+        .my-btn:focus {
+            background-color: red;
+        }
+
+        ul li:last-child {
+            color: red;
+        }
+
+        .my-input:focus {
+            background-color: pink;
+        }
+    </style>
+</head>
+
+<body>
+
+    <input type="text" class="my-input">
+
+    <ul>
+        <li>Option 1</li>
+        <li>Option 2</li>
+        <li>Option 3</li>
+        <li>Option 4</li>
+    </ul>
+
+    <ul>
+        <li>Option 1</li>
+        <li>Option 2</li>
+        <li>Option 3</li>
+        <li>Option 4</li>
+    </ul>
+
+    <ul>
+        <li>Option 1</li>
+        <li>Option 2</li>
+        <li>Option 3</li>
+        <li>Option 4</li>
+    </ul>
+
+    <button class="my-btn">Click for me</button>
+
+    <p>Văn bản 1</p>
+    <div class="van_ban_2">Văn bản 2</div>
+    <span id="van_ban_3">Văn bản 3</span>
+
+    <div class="cha">
+        <div class="con">A</div>
+        <div class="con">B</div>
+        <div class="con">C</div>
+        <div class="con">D</div>
+        <div class="a">
+            <div class="con">E</div>
+        </div>
+    </div>
+
+    <div class="con">Meo</div>
+</body>
+
+</html>
+
+<!-- 
+        pham_vi_ung_dung {
+            thuoc_tinh: gia_tri
+        } 
+    
+        thuoc_tinh: sẽ có 1 vài thành phần sử dụng xuyên -> search -> 1 vài lần thì sẽ nhớ
+        pham_vi_ung_dung:
+        + tên thẻ: sử dụng tên thẻ làm phạm vi
+        + class: sử dụng theo nhóm thẻ cùng tên class
+        + id: sẽ quy định css cho chỉ 1 thẻ
+
+        h1 { 
+            color: red;
+        }
+
+        .tieu_de {
+            color: red;
+        }
+
+        #the_dac_biet {
+            color: red;
+        }
+
+    <h1 class="tieu_de">Xin chào mọi người</h1>
+    <h1 class="tieu_de">Mèo con</h1>
+    <h2 class="tieu_de">Chó to</h2>
+    <h1 class="tieu_de">Hehehe</h1>
+    <div>Xin chào C0625L1</div>
+    <div id="the_dac_biet">Xin chào C0625L1</div>
+    <div>Xin chào C0625L1</div>
+    <div>Xin chào C0625L1</div>
+
+
+
+    Bộ chọn kết hợp
+        /* chỉ có những class con nằm trong class cha sẽ có css này */
+        /* .cha .con { 
+            color: red;
+        } */
+
+        /* chỉ lấy những class con nằm tầng đầu trong class cha */
+        /* .cha > .con {
+            color: red;
+        } */
+
+        /* quy định nhiều thành phần khác nhau về cùng 1 bộ css */
+        /* p, .van_ban_2, #van_ban_3 {
+            color: red;
+        } */
+-->

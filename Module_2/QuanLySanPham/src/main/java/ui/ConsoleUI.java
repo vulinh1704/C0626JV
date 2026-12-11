@@ -16,15 +16,77 @@ public final class ConsoleUI {
 
     public static void menu(String title, String... options) {
         System.out.println();
-        int width = Math.max(42, title.length() + 4);
+        int contentWidth = title.length();
+        for (String option : options) contentWidth = Math.max(contentWidth, option.length());
+        int width = Math.max(42, contentWidth + 2);
         String border = "═".repeat(width);
         System.out.println(CYAN + "╔" + border + "╗" + RESET);
-        System.out.printf(CYAN + "║ " + BOLD + "%-" + (width - 2) + "s" + RESET + CYAN + " ║%n", title);
+        System.out.println(CYAN + "║ " + BOLD + padRight(title, width - 2) + RESET + CYAN + " ║" + RESET);
         System.out.println(CYAN + "╠" + border + "╣" + RESET);
         for (String option : options) {
-            System.out.printf(GREEN + "║ " + RESET + "%-" + (width - 2) + "s" + GREEN + " ║%n" + RESET, option);
+            System.out.println(GREEN + "║ " + padRight(option, width - 2) + " ║" + RESET);
         }
         System.out.println(CYAN + "╚" + border + "╝" + RESET);
+    }
+
+    public static void robotTrack() {
+        System.out.println(CYAN + robotFrame(0) + RESET);
+    }
+
+    public static RobotAnimation startRobotAnimation() {
+        return new RobotAnimation();
+    }
+
+    private static String robotFrame(int position) {
+        int trackWidth = 42;
+        String robot = "🤖";
+        return " ".repeat(position) + robot
+                + " ".repeat(Math.max(0, trackWidth - position - 2));
+    }
+
+    public static final class RobotAnimation {
+        private volatile boolean running = true;
+        private final Thread thread;
+
+        private RobotAnimation() {
+            thread = new Thread(this::animate, "login-robot-animation");
+            thread.setDaemon(true);
+            thread.start();
+        }
+
+        private void animate() {
+            int position = 0;
+            int direction = 2;
+            while (running) {
+                try {
+                    Thread.sleep(110);
+                } catch (InterruptedException e) {
+                    if (!running) return;
+                }
+
+                position += direction;
+                if (position >= 28 || position <= 0) direction *= -1;
+
+                // Save and restore the input cursor while redrawing only the robot row.
+                System.out.print("\u001B[s\u001B[1A\r\u001B[2K" + CYAN
+                        + robotFrame(position) + RESET + "\u001B[u");
+                System.out.flush();
+            }
+        }
+
+        public void stop() {
+            running = false;
+            thread.interrupt();
+            try {
+                thread.join(500);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+        }
+    }
+
+    private static String padRight(String value, int width) {
+        return value + " ".repeat(Math.max(0, width - value.length()));
     }
 
     public static void title(String title) {

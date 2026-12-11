@@ -13,8 +13,14 @@ public class AuthUI {
         int choice;
         do {
             ConsoleUI.menu("NING STORE · ĐĂNG NHẬP", "1. Đăng ký", "2. Đăng nhập", "0. Thoát");
+            ConsoleUI.robotTrack();
             ConsoleUI.prompt("Chọn chức năng: ");
-            choice = InputHelper.inputInt();
+            ConsoleUI.RobotAnimation robotAnimation = ConsoleUI.startRobotAnimation();
+            try {
+                choice = InputHelper.inputInt();
+            } finally {
+                robotAnimation.stop();
+            }
             switch (choice) {
                 case 1:
                     registerUI();
