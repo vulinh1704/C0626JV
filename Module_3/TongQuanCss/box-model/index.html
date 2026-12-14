@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Box Model</title>
+    <style>
+        .my-box {
+            width: 200px;
+            height: 200px; 
+            /* đang quy định width height cho content */
+           
+            border: 10px solid red; /* độ_dày  loại_đường_viền màu_đường_viền*/
+            padding: 40px 30px 10px; 
+            /* 1 giá trị: cả 4 góc có độ dày 20px (hay sử dụng)
+               2 giá trị: trên dưới 20px, trái phải là 40px (hay sử dụng)
+               3 giá trị: trên, trái phải, dưới
+               4 giá trị: quy định theo chiều kim đồng hồ */
+            box-sizing: border-box; /* khi quy đinh width và height là: content + padding + border */
+            
+            margin: 22px 55px;
+        }
+
+        .my-box-2 {
+            width: 200px;
+            height: 200px;
+            background-color: red;
+        }
+    </style>
+</head>
+<body>
+    <div class="my-box">Abc</div>
+    <div class="my-box-2">Bcd</div>
+</body>
+</html>
+
+<!-- 
+content: nội dung của thẻ, mặc định khi quy định width và height là quy định cho content
+padding: khoảng cách giữa border và content.
+border: quy định độ dày đường viền của thẻ
+margin: là khoảng cách xung quanh của 1 khối
+-->
